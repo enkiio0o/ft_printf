@@ -13,7 +13,7 @@ int	fmt_check(char c, va_list myargs)
 	if (c == 'p')
 		return (ft_print_addr(va_arg(myargs, unsigned long long)));
 	if (c == 'x' || c == 'X')
-		return (ft_print_hex(va_arg(myargs, int), c));
+		return (ft_print_x(va_arg(myargs,unsigned int), c));
 	else
 		return (write(1, &c, 1));
 	return (0);

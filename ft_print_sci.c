@@ -18,12 +18,12 @@ int ft_printstr(char *string)
     return(len);    
 }
 
-static void ft_printint_helper(int nbr)
+void ft_printint_helper(unsigned int nbr)
 {
     int i;
     char *digits;
 
-    i = pf_intlen(nbr);
+    i = pf_uintlen(nbr);
     digits = malloc((i + 1) * sizeof(char));
     if(!digits)
         return ;
@@ -59,15 +59,30 @@ int ft_printint(int n)
     else
         n_temp = n;
     len = pf_intlen(n_temp);
-    ft_printint_helper(n_temp);
+    ft_printint_helper((unsigned int)n_temp);
     return(len + counter);
+}
+
+int	pf_uintlen(unsigned int n)
+{
+	int	len;
+
+	len = 0;
+	if (n == 0)
+		return (1);
+	while (n > 0)
+	{
+		n /= 10;
+		len++;
+	}
+	return (len);
 }
 
 int	ft_print_unsigned(unsigned int u)
 {
 	int	counter;
 
-	counter = pf_intlen(u);
+	counter = pf_uintlen(u);   //TODO    uintlen 
 	if (u == 0)
 		return (write(1, "0", 1));
 	ft_printint_helper(u);
